@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillora | Skill Assessment Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span> skillora
+    </a>
+    <span class="top-note">Digital Skill Assessment & Learning</span>
+  </header>
+
+  <main class="shell">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR LEARNING COMPASS</p>
+        <h1>Know your skills.<br><span>Plan your next move.</span></h1>
+        <p class="hero-copy">
+          Take a short topic-based assessment, discover your strengths
+          and get a practical learning plan.
+        </p>
+      </div>
+      <div class="hero-orb" aria-hidden="true"><span>✦</span></div>
+    </section>
+
+    <section class="panel setup-panel" id="setupPanel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GET STARTED</p>
+          <h2>Build your learning profile</h2>
+        </div>
+        <span class="step-pill">STEP 01</span>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Your name
+          <input id="studentName" type="text" maxlength="50" placeholder="e.g. Alex" />
+        </label>
+
+        <label>
+          Your learning goal
+          <select id="careerGoal">
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Software Developer">Software Developer</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="button primary" id="saveProfile">
+        Save profile <span>→</span>
+      </button>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2>Welcome, <span id="welcomeName">Learner</span></h2>
+          <p class="muted" id="goalText"></p>
+        </div>
+        <button class="button ghost" id="editProfile">Edit profile</button>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">ASSESSMENTS</span>
+          <strong id="attemptCount">0</strong>
+          <small>Completed attempts</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">LATEST SCORE</span>
+          <strong id="latestScore">—</strong>
+          <small>Across your latest quiz</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">TOPIC TO IMPROVE</span>
+          <strong class="stat-topic" id="weakTopic">—</strong>
+          <small>Based on your latest result</small>
+        </article>
+      </div>
+
+      <div class="content-grid">
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ASSESS YOURSELF</p>
+              <h2>Choose a topic</h2>
+            </div>
+          </div>
+
+          <p class="muted">
+            Each quick assessment contains sample multiple-choice questions.
+          </p>
+
+          <div class="topic-list" id="topicList"></div>
+
+          <button class="button primary full" id="startQuiz">
+            Start assessment <span>→</span>
+          </button>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR JOURNEY</p>
+              <h2>Learning progress</h2>
+            </div>
+          </div>
+
+          <div id="progressEmpty" class="empty-state">
+            Complete your first assessment to see your progress here.
+          </div>
+
+          <div id="progressList" class="progress-list"></div>
+        </section>
+
+      </div>
+
+      <section class="panel recommendations">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEXT BEST STEPS</p>
+            <h2>Learning recommendations</h2>
+          </div>
+        </div>
+
+        <div id="recommendationList" class="recommendation-list">
+          <p class="muted">
+            Complete an assessment to receive topic-based recommendations.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP MOVING</p>
+            <h2>Recent attempts</h2>
+          </div>
+
+          <button class="text-button" id="resetData">Reset demo data</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <p class="muted">No attempts yet.</p>
+        </div>
+      </section>
+
+    </section>
+
+    <section class="panel quiz-panel hidden" id="quizPanel">
+
+      <div class="quiz-top">
+        <button class="text-button" id="cancelQuiz">← Back to dashboard</button>
+        <span class="step-pill" id="questionCounter">QUESTION 1 / 3</span>
+      </div>
+
+      <div class="quiz-progress">
+        <span id="quizProgressBar"></span>
+      </div>
+
+      <p class="eyebrow" id="quizTopicLabel">TOPIC</p>
+      <h2 id="questionText">Question text</h2>
+
+      <div id="answerOptions" class="answer-options"></div>
+
+      <div class="quiz-actions">
+        <span class="muted" id="answerHint">Choose one answer to continue.</span>
+        <button class="button primary" id="nextQuestion" disabled>
+          Next question →
+        </button>
+      </div>
+
+    </section>
+
+    <section class="panel result-panel hidden" id="resultPanel">
+
+      <p class="eyebrow">ASSESSMENT COMPLETE</p>
+      <h2>Your skill snapshot</h2>
+
+      <div class="score-circle" id="scoreCircle">
+        <strong id="resultScore">0%</strong>
+        <span>YOUR SCORE</span>
+      </div>
+
+      <p id="resultMessage" class="result-message"></p>
+
+      <div class="result-breakdown" id="resultBreakdown"></div>
+
+      <div class="section-heading recommendation-heading">
+        <div>
+          <p class="eyebrow">PERSONALIZED NEXT STEPS</p>
+          <h2>What to learn next</h2>
+        </div>
+      </div>
+
+      <div id="resultRecommendations" class="recommendation-list"></div>
+
+      <button class="button primary" id="backToDashboard">
+        Back to dashboard <span>→</span>
+      </button>
+
+    </section>
+
+    <footer>
+      SKILLORA · HACK-NOVA 2026 · Prototype uses sample quiz content
+    </footer>
+
+  </main>
+
+  <!-- STUDENT AUTHENTICATION -->
+
+  <section id="auth-section" class="panel">
+
+    <h2>Student Account</h2>
+
+    <h3>Create an Account</h3>
+
+    <form id="signup-form">
+
+      <input
+        type="text"
+        id="signup-name"
+        placeholder="Your full name"
+        required
+      />
+
+      <input
+        type="text"
+        id="signup-goal"
+        placeholder="Your learning goal"
+        required
+      />
+
+      <input
+        type="email"
+        id="signup-email"
+        placeholder="Your email"
+        required
+      />
+
+      <input
+        type="password"
+        id="signup-password"
+        placeholder="Create a password (minimum 8 characters)"
+        minlength="8"
+        required
+      />
+
+      <button type="submit">Create Account</button>
+
+    </form>
+
+    <hr />
+
+    <h3>Already have an account? Login</h3>
+
+    <form id="login-form">
+
+      <input
+        type="email"
+        id="login-email"
+        placeholder="Your email"
+        required
+      />
+
+      <input
+        type="password"
+        id="login-password"
+        placeholder="Your password"
+        required
+      />
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <button id="logout-button" type="button" hidden>
+      Logout
+    </button>
+
+    <p id="auth-message"></p>
+
+  </section>
+
+  <!-- LOAD JAVASCRIPT AFTER ALL HTML ELEMENTS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
