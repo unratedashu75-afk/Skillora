@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unratedashu75-afk.github.io/Skillora/sitemap.xml
