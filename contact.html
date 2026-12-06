@@ -1,0 +1,240 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact SKILLORA</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #faf8ff;
+      color: #29213d;
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 50px auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #eee5ff, #ffe8f3);
+    }
+
+    .hero h1 {
+      color: #7138bd;
+      font-size: 45px;
+      margin: 10px;
+    }
+
+    .hero p {
+      color: #625675;
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid #eee5fa;
+      box-shadow: 0 8px 25px rgba(75, 40, 110, 0.05);
+    }
+
+    .contact-card h2 {
+      color: #7138bd;
+      margin-top: 0;
+    }
+
+    .contact-card p {
+      color: #71677f;
+      line-height: 1.7;
+    }
+
+    .email-link {
+      display: block;
+      color: #8d43c1;
+      font-weight: bold;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+
+    .email-button,
+    .submit-button {
+      display: inline-block;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #7138bd, #c04cae);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .contact-card label {
+      display: block;
+      margin: 17px 0 8px;
+      font-weight: bold;
+      color: #49385f;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #e3d8f0;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .contact-card textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .contact-links {
+      text-align: center;
+      margin-top: 35px;
+      line-height: 2.2;
+    }
+
+    .contact-links a,
+    .footer a {
+      color: #7138bd;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #81758e;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    @media (max-width: 700px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .contact-container {
+        margin: 25px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">S</span>
+      <span>SKILLORA</span>
+    </a>
+  </header>
+
+  <main class="contact-container">
+
+    <section class="hero">
+      <h1>Let's Connect!</h1>
+      <p>
+        Have questions, suggestions, or feedback?
+        The SKILLORA support team is here to help.
+      </p>
+    </section>
+
+    <section class="contact-grid">
+
+      <div class="contact-card">
+        <h2>Get in Touch 💜</h2>
+
+        <p>
+          Contact us directly through our official support email.
+          We welcome your questions and suggestions.
+        </p>
+
+        <strong>📧 Official Support Email</strong>
+
+        <a
+          class="email-link"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=skillorahelpline%40gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          skillorahelpline@gmail.com
+        </a>
+
+        <a
+          class="email-button"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=skillorahelpline%40gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ✉ Email Support
+        </a>
+
+        <hr style="border:0;border-top:1px solid #eee5fa;margin:25px 0;">
+
+        <strong>💡 Suggestions</strong>
+        <p>Share ideas that could make SKILLORA better.</p>
+
+        <strong>🎓 Our Purpose</strong>
+        <p>Helping students assess their skills and discover learning opportunities.</p>
+      </div>
+
+      <div class="contact-card">
+        <h2>Send Us a Message ✨</h2>
+
+        <form id="contactForm">
+
+          <label for="contactName">Your Name</label>
+          <input
+            type="text"
+            id="contactName"
+            placeholder="Enter your name"
+            maxlength="80"
+            required
+          >
+
+          <label for="contactEmail">Your Email</label>
+          <input
+            type="email"
+            id="contactEmail"
+            placeholder="Enter your email"
+            maxlength="254"
+            required
+          >
+
+          <label for="contactMessage">Your Message</label>
+          <textarea
+            id="contactMessage"
+            placeholder="Write your message..."
+           

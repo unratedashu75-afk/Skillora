@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | SKILLORA</title>
+  <meta name="description" content="Find answers to common questions about SKILLORA student accounts, assessments and learning recommendations.">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .info-page {
+      max-width: 850px;
+      margin: 55px auto;
+    }
+
+    .info-hero {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .info-hero h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 12px 0;
+    }
+
+    .info-hero h1 span {
+      color: #9251d1;
+    }
+
+    .faq-item {
+      background: white;
+      border: 1px solid #eee7f5;
+      border-radius: 14px;
+      margin-bottom: 13px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px;
+      border: 0;
+      background: transparent;
+      color: #302442;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .faq-question span {
+      color: #9251d1;
+      font-size: 20px;
+    }
+
+    .faq-answer {
+      padding: 0 20px 20px;
+      color: #777184;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .faq-answer[hidden] {
+      display: none;
+    }
+
+    .faq-contact {
+      text-align: center;
+      margin-top: 35px;
+      padding: 25px;
+      background: #f4edff;
+      border-radius: 16px;
+    }
+
+    .faq-contact a {
+      color: #7041c5;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S</span> skillora
+  </a>
+  <span class="top-note">Help Centre</span>
+</header>
+
+<main class="shell info-page">
+
+  <section class="info-hero">
+    <p class="eyebrow">HELP CENTRE</p>
+    <h1>Frequently Asked <span>Questions</span></h1>
+    <p class="hero-copy">
+      Everything you need to know about using SKILLORA.
+    </p>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        What is SKILLORA?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        SKILLORA is a digital skill assessment and learning recommendation
+        portal that helps students assess technical skills, understand
+        their progress and identify areas for improvement.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How do I create a student account?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        Open the SKILLORA homepage, find the Student Account section,
+        enter your name, learning goal, email address and password,
+        and complete the email verification process.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Which topics can I assess?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        The prototype currently includes HTML and CSS, JavaScript,
+        SQL and Databases, and Python assessments.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How are my quiz scores calculated?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        Your score is calculated from the number of correct answers
+        compared with the total number of questions in the assessment.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Does SKILLORA provide learning recommendations?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        Yes. SKILLORA uses your assessment results and predefined
+        learning rules to suggest topics and areas you can work on next.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Can I track my previous assessments?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        Yes. Your dashboard displays saved assessment attempts
+        and learning progress associated with your account.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Is SKILLORA free to use?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        SKILLORA is currently an educational prototype developed
+        for a student hackathon.
+      </div>
+    </article>
+
+    <article class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        What should I do if I cannot log in?
+        <span>+</span>
+      </button>
+      <div class="faq-answer" hidden>
+        Check that your email and password are correct and that
+        you have completed email verification. If the issue continues,
+        contact the SKILLORA project team.
+      </div>
+    </article>
+
+  </section>
+
+  <section class="faq-contact">
+    <h2>Still have questions?</h2>
+    <p>Visit our contact page for assistance.</p>
+    <a href="contact.html">Contact SKILLORA →</a>
+  </section>
+
+  <div style="text-align:center; margin-top:30px;">
+    <a href="index.html">← Back to SKILLORA</a>
+  </div>
+
+</main>
+
+<script>
+  document.querySelectorAll(".faq-question").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const answer = button.nextElementSibling;
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+
+      button.setAttribute("aria-expanded", String(!isOpen));
+      answer.hidden = isOpen;
+      button.querySelector("span").textContent = isOpen ? "+" : "−";
+    });
+  });
+</script>
+
+</body>
+</html>
