@@ -1,48 +1,244 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skillora | Skill Assessment Portal</title>
+
+  <!-- SEO META TAGS -->
+  <meta name="description" content="Assess your technical skills with SKILLORA. Take quizzes in programming and databases, track your progress, discover your strengths, and get personalized learning recommendations." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://unratedashu75-afk.github.io/Skillora/" />
+
+  <!-- SOCIAL SHARING -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SKILLORA" />
+  <meta property="og:title" content="SKILLORA – Online Skill Assessment &amp; Learning Portal" />
+  <meta property="og:description" content="Assess your technical skills with quizzes, track your progress, and discover learning recommendations with SKILLORA." />
+  <meta property="og:url" content="https://unratedashu75-afk.github.io/Skillora/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SKILLORA – Online Skill Assessment &amp; Learning Portal" />
+  <meta name="twitter:description" content="Assess your technical skills with quizzes, track your progress, and discover learning recommendations with SKILLORA." />
+
+  <title>SKILLORA – Online Skill Assessment &amp; Learning Portal</title>
+
   <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* WEBSITE NAVIGATION */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .site-nav a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+
+    .site-nav a:hover {
+      color: #9550d5;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: #f3eaff;
+      color: #7041c5;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      margin-top: 65px;
+      padding: 35px 0 20px;
+      border-top: 1px solid #eee7f5;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: #8050c8;
+      margin-bottom: 10px;
+    }
+
+    .footer-description {
+      color: #777184;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 340px;
+    }
+
+    .footer-column h3 {
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: #302442;
+    }
+
+    .footer-column a {
+      display: block;
+      text-decoration: none;
+      color: #777184;
+      font-size: 13px;
+      margin: 10px 0;
+      transition: color .2s ease;
+    }
+
+    .footer-column a:hover {
+      color: #9550d5;
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #eee7f5;
+      color: #898394;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media(max-width: 700px) {
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 15px;
+        right: 15px;
+        z-index: 100;
+        background: white;
+        padding: 20px;
+        border: 1px solid #eee7f5;
+        border-radius: 15px;
+        box-shadow: 0 12px 30px rgba(50, 30, 80, .12);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .topbar {
+        position: relative;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-intro {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 380px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-intro {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- HEADER AND NAVIGATION -->
+
   <header class="topbar">
-    <a class="brand" href="#">
+
+    <a class="brand" href="index.html" aria-label="SKILLORA home">
       <span class="brand-mark">S</span> skillora
     </a>
+
     <span class="top-note">Digital Skill Assessment & Learning</span>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      type="button"
+    >☰</button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+
   </header>
 
   <main class="shell">
 
+    <!-- HERO -->
+
     <section class="hero">
       <div>
         <p class="eyebrow">YOUR LEARNING COMPASS</p>
-        <h1>Know your skills.<br><span>Plan your next move.</span></h1>
+
+        <h1>
+          Know your skills.<br>
+          <span>Plan your next move.</span>
+        </h1>
+
         <p class="hero-copy">
           Take a short topic-based assessment, discover your strengths
           and get a practical learning plan.
         </p>
       </div>
-      <div class="hero-orb" aria-hidden="true"><span>✦</span></div>
+
+      <div class="hero-orb" aria-hidden="true">
+        <span>✦</span>
+      </div>
     </section>
 
+    <!-- STUDENT PROFILE -->
+
     <section class="panel setup-panel" id="setupPanel">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">GET STARTED</p>
           <h2>Build your learning profile</h2>
         </div>
+
         <span class="step-pill">STEP 01</span>
       </div>
 
       <div class="form-grid">
+
         <label>
           Your name
-          <input id="studentName" type="text" maxlength="50" placeholder="e.g. Alex" />
+          <input
+            id="studentName"
+            type="text"
+            maxlength="50"
+            placeholder="e.g. Alex"
+          />
         </label>
 
         <label>
@@ -54,12 +250,16 @@
             <option value="Software Developer">Software Developer</option>
           </select>
         </label>
+
       </div>
 
       <button class="button primary" id="saveProfile">
         Save profile <span>→</span>
       </button>
+
     </section>
+
+    <!-- DASHBOARD -->
 
     <section class="dashboard hidden" id="dashboard">
 
@@ -69,10 +269,14 @@
           <h2>Welcome, <span id="welcomeName">Learner</span></h2>
           <p class="muted" id="goalText"></p>
         </div>
-        <button class="button ghost" id="editProfile">Edit profile</button>
+
+        <button class="button ghost" id="editProfile">
+          Edit profile
+        </button>
       </div>
 
       <div class="stat-grid">
+
         <article class="stat-card">
           <span class="stat-label">ASSESSMENTS</span>
           <strong id="attemptCount">0</strong>
@@ -90,6 +294,7 @@
           <strong class="stat-topic" id="weakTopic">—</strong>
           <small>Based on your latest result</small>
         </article>
+
       </div>
 
       <div class="content-grid">
@@ -130,6 +335,8 @@
 
       </div>
 
+      <!-- RECOMMENDATIONS -->
+
       <section class="panel recommendations">
         <div class="section-heading">
           <div>
@@ -145,6 +352,8 @@
         </div>
       </section>
 
+      <!-- ATTEMPT HISTORY -->
+
       <section class="panel history-panel">
         <div class="section-heading">
           <div>
@@ -152,7 +361,9 @@
             <h2>Recent attempts</h2>
           </div>
 
-          <button class="text-button" id="resetData">Reset demo data</button>
+          <button class="text-button" id="resetData">
+            Reset demo data
+          </button>
         </div>
 
         <div id="historyList" class="history-list">
@@ -162,11 +373,18 @@
 
     </section>
 
+    <!-- QUIZ -->
+
     <section class="panel quiz-panel hidden" id="quizPanel">
 
       <div class="quiz-top">
-        <button class="text-button" id="cancelQuiz">← Back to dashboard</button>
-        <span class="step-pill" id="questionCounter">QUESTION 1 / 3</span>
+        <button class="text-button" id="cancelQuiz">
+          ← Back to dashboard
+        </button>
+
+        <span class="step-pill" id="questionCounter">
+          QUESTION 1 / 3
+        </span>
       </div>
 
       <div class="quiz-progress">
@@ -174,18 +392,24 @@
       </div>
 
       <p class="eyebrow" id="quizTopicLabel">TOPIC</p>
+
       <h2 id="questionText">Question text</h2>
 
       <div id="answerOptions" class="answer-options"></div>
 
       <div class="quiz-actions">
-        <span class="muted" id="answerHint">Choose one answer to continue.</span>
+        <span class="muted" id="answerHint">
+          Choose one answer to continue.
+        </span>
+
         <button class="button primary" id="nextQuestion" disabled>
           Next question →
         </button>
       </div>
 
     </section>
+
+    <!-- RESULTS -->
 
     <section class="panel result-panel hidden" id="resultPanel">
 
@@ -216,88 +440,148 @@
 
     </section>
 
-    <footer>
-      SKILLORA · HACK-NOVA 2026 · Prototype uses sample quiz content
+    <!-- STUDENT AUTHENTICATION -->
+
+    <section id="auth-section" class="panel">
+
+      <h2>Student Account</h2>
+
+      <h3>Create an Account</h3>
+
+      <form id="signup-form">
+
+        <input
+          type="text"
+          id="signup-name"
+          placeholder="Your full name"
+          required
+        />
+
+        <input
+          type="text"
+          id="signup-goal"
+          placeholder="Your learning goal"
+          required
+        />
+
+        <input
+          type="email"
+          id="signup-email"
+          placeholder="Your email"
+          required
+        />
+
+        <input
+          type="password"
+          id="signup-password"
+          placeholder="Create a password (minimum 8 characters)"
+          minlength="8"
+          required
+        />
+
+        <button type="submit">Create Account</button>
+
+      </form>
+
+      <hr />
+
+      <h3>Already have an account? Login</h3>
+
+      <form id="login-form">
+
+        <input
+          type="email"
+          id="login-email"
+          placeholder="Your email"
+          required
+        />
+
+        <input
+          type="password"
+          id="login-password"
+          placeholder="Your password"
+          required
+        />
+
+        <button type="submit">Login</button>
+
+      </form>
+
+      <button id="logout-button" type="button" hidden>
+        Logout
+      </button>
+
+      <p id="auth-message"></p>
+
+    </section>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="site-footer">
+
+      <div class="footer-grid">
+
+        <div class="footer-intro">
+          <div class="footer-brand">✦ SKILLORA</div>
+
+          <p class="footer-description">
+            Learn smarter. Assess better. Grow faster.
+            Discover your technical strengths and take the next
+            step in your learning journey with SKILLORA.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="about.html">About SKILLORA</a>
+          <a href="faq.html">Frequently Asked Questions</a>
+          <a href="index.html#dashboard">Student Dashboard</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Information & Support</h3>
+          <a href="contact.html">Contact Us</a>
+          <a href="faq.html">Help Centre</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 SKILLORA · HACK-NOVA 2026 · Educational Prototype
+      </div>
+
     </footer>
 
   </main>
 
-  <!-- STUDENT AUTHENTICATION -->
+  <!-- MOBILE NAVIGATION SCRIPT -->
 
-  <section id="auth-section" class="panel">
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
 
-    <h2>Student Account</h2>
+    menuToggle.addEventListener("click", function () {
+      const isOpen = siteNav.classList.toggle("open");
 
-    <h3>Create an Account</h3>
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+    });
 
-    <form id="signup-form">
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        siteNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
 
-      <input
-        type="text"
-        id="signup-name"
-        placeholder="Your full name"
-        required
-      />
-
-      <input
-        type="text"
-        id="signup-goal"
-        placeholder="Your learning goal"
-        required
-      />
-
-      <input
-        type="email"
-        id="signup-email"
-        placeholder="Your email"
-        required
-      />
-
-      <input
-        type="password"
-        id="signup-password"
-        placeholder="Create a password (minimum 8 characters)"
-        minlength="8"
-        required
-      />
-
-      <button type="submit">Create Account</button>
-
-    </form>
-
-    <hr />
-
-    <h3>Already have an account? Login</h3>
-
-    <form id="login-form">
-
-      <input
-        type="email"
-        id="login-email"
-        placeholder="Your email"
-        required
-      />
-
-      <input
-        type="password"
-        id="login-password"
-        placeholder="Your password"
-        required
-      />
-
-      <button type="submit">Login</button>
-
-    </form>
-
-    <button id="logout-button" type="button" hidden>
-      Logout
-    </button>
-
-    <p id="auth-message"></p>
-
-  </section>
-
-  <!-- LOAD JAVASCRIPT AFTER ALL HTML ELEMENTS -->
+  <!-- LOAD SUPABASE BEFORE APP.JS -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
